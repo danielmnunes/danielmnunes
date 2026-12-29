@@ -5,12 +5,13 @@ DE IA colaboraram nos commits. Duas fontes:
 
   * ``Co-authored-by: Nome <email>`` — só entra se o nome ou o e-mail bater
     com um agente conhecido;
-  * ``Assisted-by: <modelo> and <agente>`` — o texto antes do último
-    `` and `` é o modelo; o texto depois é o agente (pode conter espaços).
-    Os dois lados NÃO viram dois agentes. O agente é normalizado para a
-    mesma linha do ``Co-authored-by`` quando é a mesma ferramenta
-    (``AGENT_ALIASES``). Cada commit conta uma vez por agente. Os modelos
-    distintos (só os que vêm de ``Assisted-by``) aparecem na coluna Modelos.
+  * ``Assisted-by: <agente> (<modelo>)`` (formato atual) ou
+    ``Assisted-by: <modelo> and <agente>`` (formato legado, mantido para
+    retrocompatibilidade). Os dois lados NÃO viram dois agentes. O agente é
+    normalizado para a mesma linha do ``Co-authored-by`` quando é a mesma
+    ferramenta (``AGENT_ALIASES``). Cada commit conta uma vez por agente.
+    Os modelos distintos (só os que vêm de ``Assisted-by``) aparecem na
+    coluna Models.
 
 ``Assisted-by`` segue a convenção de trailer do Git: chave no começo da
 linha, no parágrafo final, separada do corpo por uma linha em branco,
@@ -35,8 +36,8 @@ import urllib.request
 
 API = "https://api.github.com"
 COAUTHOR_RE = re.compile(r"co-authored-by:\s*(.+?)\s*<([^>]+)>", re.IGNORECASE)
-# Separador exigido pelo commit-msg hook: "MODEL and AGENT".
-# O último " and " separa os dois; o nome do agente pode ter espaços.
+# Formato atual: "AGENT (MODEL)". Legado: "MODEL and AGENT".
+_PAREN_MODEL_RE = re.compile(r"^(.+?)\s*\(([^()]+)\)\s*$")
 _AND_SEP = re.compile(r"\s+and\s+", re.IGNORECASE)
 _EMAIL_SUFFIX = re.compile(r"\s*<[^>]*>\s*$")
 _TRAILER_PREFIXES = (
@@ -57,7 +58,7 @@ BADGES = {
     "Cody (Sourcegraph)": "https://img.shields.io/badge/Cody-FF5543?style=flat-square&logoColor=white",
     "Grok": "https://img.shields.io/badge/Grok-000000?style=flat-square",
     "OpenCode": "https://img.shields.io/badge/OpenCode-000000?style=flat-square&logo=opencode&logoColor=white",
-    "Antigravity CLI": "https://img.shields.io/badge/Antigravity%20CLI-4285F4?style=flat-square",
+    "Antigravity": "https://img.shields.io/badge/Antigravity-4285F4?style=flat-square",
 }
 
 # Substring (minúscula) no nome ou e-mail de um Co-authored-by -> rótulo.
@@ -78,7 +79,7 @@ AI_AGENT_NEEDLES = [
     ("cody", "Cody (Sourcegraph)"),
     ("grok", "Grok"),
     ("opencode", "OpenCode"),
-    ("antigravity", "Antigravity CLI"),
+    ("antigravity", "Antigravity"),
 ]
 
 # Nome exato do agente em Assisted-by (já normalizado) -> rótulo canônico.
@@ -92,9 +93,12 @@ AGENT_ALIASES = {
     "copilot": "GitHub Copilot",
     "opencode": "OpenCode",
     "open code": "OpenCode",
-    "antigravity": "Antigravity CLI",
-    "antigravity cli": "Antigravity CLI",
+    "antigravity": "Antigravity",
+    "antigravity app": "Antigravity",
+    "antigravity ide": "Antigravity",
+    "antigravity cli": "Antigravity",
     "claude": "Claude (Anthropic)",
+    "claude code": "Claude (Anthropic)",
     "claude (anthropic)": "Claude (Anthropic)",
     "cursor": "Cursor",
     "gemini": "Gemini",
@@ -264,13 +268,26 @@ def parse_trailers(message):
 
 
 def split_model_and_agent(value):
-    """Separa ``MODEL and AGENT`` pelo último ' and '.
+    """Separa agente e modelo em ``Assisted-by``.
 
-    Sem o separador, o valor inteiro é o agente e não há modelo.
+    Suporta o formato atual ``AGENT (MODEL)`` e o legado ``MODEL and AGENT``.
+    Nomes canônicos que já contêm parênteses (ex.: ``Claude (Anthropic)``)
+    sem um segundo parêntese de modelo são tratados como agente sem modelo.
     """
     value = value.strip()
     if not value:
         return None, None
+    # 1. Nome exato em AGENT_ALIASES (ex.: "Claude (Anthropic)") sem modelo.
+    if _fold(value) in AGENT_ALIASES:
+        return None, _clean_token(value) or None
+    # 2. Formato atual: "AGENT (MODEL)".
+    paren_match = _PAREN_MODEL_RE.match(value)
+    if paren_match:
+        agent = _clean_token(paren_match.group(1))
+        model = _clean_token(paren_match.group(2))
+        if agent:
+            return model or None, agent
+    # 3. Formato legado: "MODEL and AGENT".
     matches = list(_AND_SEP.finditer(value))
     if not matches:
         agent = _clean_token(value)
@@ -405,7 +422,7 @@ def build_section(counts, repos_per_agent, models_per_agent):
     lines.append(
         "<sub>Updated automatically by GitHub Actions. "
         "The <code>Assisted-by:</code> trailer uses the "
-        "<code>model and agent</code> format.</sub>"
+        "<code>Agent (Model)</code> format.</sub>"
     )
     return "\n".join(lines)
 

@@ -11,7 +11,7 @@ import ai_coauthors as ac
 
 HOOK_EXAMPLES = [
     ("grok-4.5 and Grok", "grok-4.5", "Grok"),
-    ("gemini-3.8-flash and Antigravity CLI", "gemini-3.8-flash", "Antigravity CLI"),
+    ("gemini-3.8-flash and Antigravity CLI", "gemini-3.8-flash", "Antigravity"),
     ("gpt-6.1-sol and Codex", "gpt-6.1-sol", "OpenAI Codex"),
     ("claude-haiku-5.5 and GitHub Copilot CLI", "claude-haiku-5.5", "GitHub Copilot"),
     ("claude-sonnet-5.5 and GitHub Copilot CLI", "claude-sonnet-5.5", "GitHub Copilot"),
@@ -58,6 +58,24 @@ class SplitTests(unittest.TestCase):
         self.assertIsNone(model)
         self.assertEqual(agent, "Grok")
 
+    def test_agent_paren_model_format_and_unification(self):
+        cases = [
+            ("Antigravity (gemini-3.8-flash)", "gemini-3.8-flash", "Antigravity"),
+            ("Antigravity App (gemini-3.8-flash)", "gemini-3.8-flash", "Antigravity"),
+            ("Antigravity IDE (gemini-3.8-flash)", "gemini-3.8-flash", "Antigravity"),
+            ("Antigravity CLI (gemini-3.8-flash)", "gemini-3.8-flash", "Antigravity"),
+            ("Claude Code (claude-sonnet-4.6)", "claude-sonnet-4.6", "Claude (Anthropic)"),
+            ("Claude (Anthropic)", None, "Claude (Anthropic)"),
+            ("Claude (Anthropic) (claude-sonnet-4.6)", "claude-sonnet-4.6", "Claude (Anthropic)"),
+            ("Cursor (grok-4.7)", "grok-4.7", "Cursor"),
+        ]
+        for value, expected_model, expected_label in cases:
+            with self.subTest(value=value):
+                parsed_model, agent = ac.split_model_and_agent(value)
+                self.assertEqual(parsed_model, expected_model)
+                resolved, _badge = ac.canonical_agent(agent, allow_unknown=True)
+                self.assertEqual(resolved, expected_label)
+
 
 class TrailerTests(unittest.TestCase):
     def test_real_commit_is_one_grok_with_model(self):
@@ -68,9 +86,9 @@ class TrailerTests(unittest.TestCase):
     def test_model_name_does_not_become_its_own_agent(self):
         message = _commit("", "Assisted-by: gemini-3.8-flash and Antigravity CLI")
         found = ac.agents_from_message(message)
-        self.assertEqual(set(found), {"Antigravity CLI"})
+        self.assertEqual(set(found), {"Antigravity"})
         self.assertNotIn("Gemini", found)
-        self.assertEqual(found["Antigravity CLI"]["models"], {"gemini-3.8-flash"})
+        self.assertEqual(found["Antigravity"]["models"], {"gemini-3.8-flash"})
 
     def test_claude_model_with_copilot_cli_is_copilot(self):
         message = _commit("", "Assisted-by: claude-haiku-5.5 and GitHub Copilot CLI")
@@ -230,7 +248,7 @@ class SectionTests(unittest.TestCase):
         self.assertIn("`gpt-6-luna`, `gpt-6.1-sol`", section)
         self.assertIn("`grok-4.7`", section)
         self.assertIn("| — |", section)
-        self.assertIn("model and agent", section)
+        self.assertIn("Agent (Model)", section)
         # Cursor tem mais commits, fica primeiro; Codex (2) antes de Grok (1).
         cursor_at = section.index("Cursor-000000")
         codex_at = section.index("OpenAI%20Codex")
