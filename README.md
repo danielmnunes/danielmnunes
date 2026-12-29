@@ -87,7 +87,6 @@ AI agents that collaborated on my commits (via `Co-authored-by:` and `Assisted-b
 | ![Cursor](https://img.shields.io/badge/Cursor-000000?style=flat-square&logo=cursor&logoColor=white) | 28 | 8 | `grok-4.7` |
 | ![OpenAI Codex](https://img.shields.io/badge/OpenAI%20Codex-412991?style=flat-square&logo=openai&logoColor=white) | 15 | 4 | `GPT-6`, `GPT-6 Luna` |
 | ![OpenCode](https://img.shields.io/badge/OpenCode-000000?style=flat-square&logo=opencode&logoColor=white) | 6 | 2 | `deepseek-v4.1-flash` |
-| ![GitHub Copilot](https://img.shields.io/badge/GitHub%20Copilot-000000?style=flat-square&logo=githubcopilot&logoColor=white) | 5 | 2 | — |
 | ![Grok](https://img.shields.io/badge/Grok-000000?style=flat-square) | 5 | 1 | `grok-4.7` |
 | ![Antigravity](https://img.shields.io/badge/Antigravity-4285F4?style=flat-square) | 3 | 2 | `Gemini` |
 

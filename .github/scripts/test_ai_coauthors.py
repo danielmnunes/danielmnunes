@@ -256,6 +256,15 @@ class SectionTests(unittest.TestCase):
         self.assertLess(cursor_at, codex_at)
         self.assertLess(codex_at, grok_at)
 
+    def test_hidden_agents_stay_out_of_the_table(self):
+        counts = {
+            "GitHub Copilot": [5, ac.BADGES["GitHub Copilot"]],
+            "Grok": [1, ac.BADGES["Grok"]],
+        }
+        section = ac.build_section(counts, {}, {})
+        self.assertNotIn("Copilot", section)
+        self.assertIn("badge/Grok-", section)
+
     def test_empty_state_mentions_both_trailers(self):
         section = ac.build_section({}, {}, {})
         self.assertIn("Co-authored-by:", section)

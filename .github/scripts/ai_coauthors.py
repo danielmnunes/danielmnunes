@@ -111,6 +111,10 @@ AGENT_ALIASES = {
 }
 
 
+# Agentes que continuam sendo reconhecidos, mas ficam fora da tabela.
+HIDDEN_AGENTS = {"GitHub Copilot"}
+
+
 def _fold(name):
     return " ".join(name.split()).casefold()
 
@@ -400,12 +404,13 @@ def _format_models(models):
 
 
 def build_section(counts, repos_per_agent, models_per_agent):
-    if not counts:
+    visible = [label for label in counts if label not in HIDDEN_AGENTS]
+    if not visible:
         return (
             "_No AI co-authors found yet. "
             "Add `Co-authored-by:` or `Assisted-by:` trailers to your commits to appear here._"
         )
-    order = sorted(counts, key=lambda k: (-counts[k][0], k.casefold()))
+    order = sorted(visible, key=lambda k: (-counts[k][0], k.casefold()))
     lines = [
         "AI agents that collaborated on my commits "
         "(via `Co-authored-by:` and `Assisted-by:` trailers), aggregated automatically:",
