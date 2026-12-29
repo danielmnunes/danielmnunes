@@ -89,8 +89,9 @@ AI agents that collaborated on my commits (via `Co-authored-by:` and `Assisted-b
 | ![OpenCode](https://img.shields.io/badge/OpenCode-000000?style=flat-square&logo=opencode&logoColor=white) | 6 | 2 | `deepseek-v4.1-flash` |
 | ![GitHub Copilot](https://img.shields.io/badge/GitHub%20Copilot-000000?style=flat-square&logo=githubcopilot&logoColor=white) | 5 | 2 | — |
 | ![Grok](https://img.shields.io/badge/Grok-000000?style=flat-square) | 5 | 1 | `grok-4.7` |
+| ![Antigravity](https://img.shields.io/badge/Antigravity-4285F4?style=flat-square) | 3 | 2 | `Gemini` |
 
-<sub>Updated automatically by GitHub Actions. The <code>Assisted-by:</code> trailer uses the <code>model and agent</code> format.</sub>
+<sub>Updated automatically by GitHub Actions. The <code>Assisted-by:</code> trailer uses the <code>Agent (Model)</code> format.</sub>
 <!-- AI-COAUTHORS:END -->
 
 ---
