@@ -385,15 +385,15 @@ def _format_models(models):
 def build_section(counts, repos_per_agent, models_per_agent):
     if not counts:
         return (
-            "_Nenhum agente de IA co-autor encontrado ainda. "
-            "Adicione `Co-authored-by:` ou `Assisted-by:` nos seus commits para aparecer aqui._"
+            "_No AI co-authors found yet. "
+            "Add `Co-authored-by:` or `Assisted-by:` trailers to your commits to appear here._"
         )
     order = sorted(counts, key=lambda k: (-counts[k][0], k.casefold()))
     lines = [
-        "Agentes de IA que colaboraram nos meus commits "
-        "(via trailers `Co-authored-by:` e `Assisted-by:`), agregados automaticamente:",
+        "AI agents that collaborated on my commits "
+        "(via `Co-authored-by:` and `Assisted-by:` trailers), aggregated automatically:",
         "",
-        "| Agente | Commits | Repositórios | Modelos |",
+        "| Agent | Commits | Repositories | Models |",
         "| --- | :---: | :---: | --- |",
     ]
     for label in order:
@@ -403,9 +403,9 @@ def build_section(counts, repos_per_agent, models_per_agent):
         lines.append(f"| ![{label}]({badge}) | {total} | {nrepos} | {models} |")
     lines.append("")
     lines.append(
-        "<sub>Atualizado automaticamente por GitHub Actions. "
-        "O trailer <code>Assisted-by:</code> usa o formato "
-        "<code>modelo and agente</code>.</sub>"
+        "<sub>Updated automatically by GitHub Actions. "
+        "The <code>Assisted-by:</code> trailer uses the "
+        "<code>model and agent</code> format.</sub>"
     )
     return "\n".join(lines)
 

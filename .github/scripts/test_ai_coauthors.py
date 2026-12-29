@@ -207,7 +207,7 @@ class GitParityTests(unittest.TestCase):
 
 
 class SectionTests(unittest.TestCase):
-    def test_table_is_portuguese_and_lists_models(self):
+    def test_table_is_english_and_lists_models(self):
         counts = {
             "OpenAI Codex": [2, ac.BADGES["OpenAI Codex"]],
             "Grok": [1, ac.BADGES["Grok"]],
@@ -226,11 +226,11 @@ class SectionTests(unittest.TestCase):
         section = ac.build_section(counts, repos, models)
         self.assertIn("Co-authored-by:", section)
         self.assertIn("Assisted-by:", section)
-        self.assertIn("| Agente | Commits | Repositórios | Modelos |", section)
+        self.assertIn("| Agent | Commits | Repositories | Models |", section)
         self.assertIn("`gpt-6-luna`, `gpt-6.1-sol`", section)
         self.assertIn("`grok-4.7`", section)
         self.assertIn("| — |", section)
-        self.assertIn("modelo and agente", section)
+        self.assertIn("model and agent", section)
         # Cursor tem mais commits, fica primeiro; Codex (2) antes de Grok (1).
         cursor_at = section.index("Cursor-000000")
         codex_at = section.index("OpenAI%20Codex")

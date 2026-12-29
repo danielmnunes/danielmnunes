@@ -1,7 +1,7 @@
-<h1 align="left">Hi 👋, I'm Daniel Nunes</h1>
+<h1 align="left">Hi 👋, I'm Daniel Magalhães Nunes</h1>
 
 <p align="left">
-  <strong>Software Engineer · AI-Native</strong> · <a href="https://www.globo.com/">@ Globo</a> ·
+  <strong>Software Engineer · Backend &amp; AI-Native</strong> · <a href="https://www.globo.com/">@ Globo</a> ·
   Ceará, Brazil 🇧🇷
 </p>
 
@@ -15,11 +15,23 @@
 
 ### 👨‍💻 About me
 
-- 🚀 **6 years** building scalable systems and APIs — now focused on **AI-native development**
-- 🤖 I design and ship production-ready backends that bring **LLMs, agents, and intelligent pipelines** into real products
-- 🔥 Solid backend and software engineering foundation (Java + Spring) @ Globo
-- 🎓 Graduated in **Data Science** and **Systems Analysis and Development**
-- 💬 Talk to me about APIs, microservices, LLMs, and agent architecture
+- 🚀 **6+ years** building scalable systems and APIs — now focused on **AI-native engineering**
+- 🤖 I design and ship production-ready backends that bring **LLMs, agents, MCP, and intelligent pipelines** into real products
+- 🔥 Solid backend foundation (Java 17/25, Spring Boot, Go, Python, Kubernetes &amp; GCP) @ Globo
+- 🎓 B.Sc. in **Applied Mathematics** (UFC, 2015–2018) · **Systems Analysis and Development** (UniFatecie, 2025–2027)
+- 💬 Talk to me about APIs, distributed systems, microservices, LLMs, and agent architecture
+
+---
+
+### 🚀 Featured Projects
+
+| Project | Description | Stack |
+| --- | --- | --- |
+| [**skills**](https://github.com/danielmnunes/skills) | Installable Agent Skills (`npx skills add danielmnunes/skills`) for D2 diagrams, RemNote study workflows, and Strava integration | Agent Skills · MCP · CLI |
+| [**agent-labs**](https://github.com/danielmnunes/agent-labs) | Hands-on agentic engineering labs and Portuguese tutorials featuring Java 25 &amp; Spring Boot 4.2 apps | Java 25 · Spring Boot · Agents |
+| [**scrumpoker**](https://github.com/danielmnunes/scrumpoker) | Privacy-first, real-time planning poker with server-enforced secret voting, Durable Objects, and WebSockets Hibernation API | Cloudflare Workers · Svelte 5 · TS |
+| [**json2toon**](https://github.com/danielmnunes/json2toon) | Go CLI tool with automated tests for converting JSON payloads into TOON format | Go · CLI · LLMs |
+| [**bitcoin-wallet-java**](https://github.com/danielmnunes/bitcoin-wallet-java) | CLI HD Bitcoin wallet for Testnet using BIP39/P2WPKH | Java 25 · bitcoinj · Gradle |
 
 ---
 
@@ -49,6 +61,7 @@
 
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
 ![Oracle](https://img.shields.io/badge/Oracle-F80000?style=for-the-badge&logo=oracle&logoColor=white)
+![GCP](https://img.shields.io/badge/Google%20Cloud-4285F4?style=for-the-badge&logo=googlecloud&logoColor=white)
 ![AWS](https://img.shields.io/badge/AWS-232F3E?style=for-the-badge&logo=amazonaws&logoColor=white)
 ![Serverless](https://img.shields.io/badge/Serverless-FD5750?style=for-the-badge&logo=serverless&logoColor=white)
 
@@ -65,9 +78,9 @@
 ### 🤖 AI Co-Authors
 
 <!-- AI-COAUTHORS:START -->
-Agentes de IA que colaboraram nos meus commits (via trailers `Co-authored-by:` e `Assisted-by:`), agregados automaticamente:
+AI agents that collaborated on my commits (via `Co-authored-by:` and `Assisted-by:` trailers), aggregated automatically:
 
-| Agente | Commits | Repositórios | Modelos |
+| Agent | Commits | Repositories | Models |
 | --- | :---: | :---: | --- |
 | ![Claude (Anthropic)](https://img.shields.io/badge/Claude-D97757?style=flat-square&logo=anthropic&logoColor=white) | 41 | 8 | — |
 | ![Cursor](https://img.shields.io/badge/Cursor-000000?style=flat-square&logo=cursor&logoColor=white) | 28 | 8 | `grok-4.7` |
@@ -76,7 +89,7 @@ Agentes de IA que colaboraram nos meus commits (via trailers `Co-authored-by:` e
 | ![GitHub Copilot](https://img.shields.io/badge/GitHub%20Copilot-000000?style=flat-square&logo=githubcopilot&logoColor=white) | 5 | 2 | — |
 | ![Grok](https://img.shields.io/badge/Grok-000000?style=flat-square) | 5 | 1 | `grok-4.7` |
 
-<sub>Atualizado automaticamente por GitHub Actions. O trailer <code>Assisted-by:</code> usa o formato <code>modelo and agente</code>.</sub>
+<sub>Updated automatically by GitHub Actions. The <code>Assisted-by:</code> trailer uses the <code>model and agent</code> format.</sub>
 <!-- AI-COAUTHORS:END -->
 
 ---
