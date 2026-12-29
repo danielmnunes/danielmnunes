@@ -25,7 +25,7 @@ jobs:
           filename: github-metrics.svg
           user: danielmnunes
           template: classic
-          base: activity, repositories, metadata
+          base: activity, metadata
           config_timezone: America/Fortaleza
 
           # Linguagens mais usadas

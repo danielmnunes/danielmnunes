@@ -30,6 +30,7 @@
 | [**skills**](https://github.com/danielmnunes/skills) | Installable Agent Skills (`npx skills add danielmnunes/skills`) for D2 diagrams, RemNote study workflows, and Strava integration | Agent Skills · MCP · CLI |
 | [**agent-labs**](https://github.com/danielmnunes/agent-labs) | Hands-on agentic engineering labs and Portuguese tutorials featuring Java 25 &amp; Spring Boot 4.2 apps | Java 25 · Spring Boot · Agents |
 | [**scrumpoker**](https://github.com/danielmnunes/scrumpoker) | Privacy-first, real-time planning poker with server-enforced secret voting, Durable Objects, and WebSockets Hibernation API | Cloudflare Workers · Svelte 5 · TS |
+| [**online-tools**](https://github.com/danielmnunes/online-tools) | Browser-only developer tools for hashing, encoding, ciphers, and compression with zero server uploads | Astro · Svelte · Cloudflare Workers |
 | [**json2toon**](https://github.com/danielmnunes/json2toon) | Go CLI tool with automated tests for converting JSON payloads into TOON format | Go · CLI · LLMs |
 | [**bitcoin-wallet-java**](https://github.com/danielmnunes/bitcoin-wallet-java) | CLI HD Bitcoin wallet for Testnet using BIP39/P2WPKH | Java 25 · bitcoinj · Gradle |
 
