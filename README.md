@@ -83,10 +83,10 @@ AI agents that collaborated on my commits (via `Co-authored-by:` and `Assisted-b
 
 | Agent | Commits | Repositories | Models |
 | --- | :---: | :---: | --- |
-| ![Claude (Anthropic)](https://img.shields.io/badge/Claude-D97757?style=flat-square&logo=anthropic&logoColor=white) | 42 | 8 | `claude-sonnet-5-6` |
+| ![Claude (Anthropic)](https://img.shields.io/badge/Claude-D97757?style=flat-square&logo=anthropic&logoColor=white) | 43 | 8 | `claude-sonnet-5-6` |
 | ![Cursor](https://img.shields.io/badge/Cursor-000000?style=flat-square&logo=cursor&logoColor=white) | 28 | 8 | `grok-4.7` |
 | ![OpenAI Codex](https://img.shields.io/badge/OpenAI%20Codex-412991?style=flat-square&logo=openai&logoColor=white) | 15 | 4 | `GPT-6`, `GPT-6 Luna` |
-| ![Antigravity](https://img.shields.io/badge/Antigravity-4285F4?style=flat-square) | 6 | 3 | `Gemini`, `gemini-helium` |
+| ![Antigravity](https://img.shields.io/badge/Antigravity-4285F4?style=flat-square) | 9 | 3 | `claude-opus-5-5`, `Gemini`, `gemini-helium` |
 | ![OpenCode](https://img.shields.io/badge/OpenCode-000000?style=flat-square&logo=opencode&logoColor=white) | 6 | 2 | `deepseek-v4.1-flash` |
 | ![Grok](https://img.shields.io/badge/Grok-000000?style=flat-square) | 5 | 1 | `grok-4.7` |
 
