@@ -49,14 +49,13 @@ _TRAILER_PREFIXES = (
 BADGES = {
     "Claude (Anthropic)": "https://img.shields.io/badge/Claude-D97757?style=flat-square&logo=anthropic&logoColor=white",
     "GitHub Copilot": "https://img.shields.io/badge/GitHub%20Copilot-000000?style=flat-square&logo=githubcopilot&logoColor=white",
-    "Cursor": "https://img.shields.io/badge/Cursor-000000?style=flat-square&logo=cursor&logoColor=white",
+    "Grok Build": "https://img.shields.io/badge/Grok%20Build-000000?style=flat-square&logo=cursor&logoColor=white",
     "Devin": "https://img.shields.io/badge/Devin-111111?style=flat-square&logoColor=white",
     "Aider": "https://img.shields.io/badge/Aider-14A800?style=flat-square&logoColor=white",
     "OpenAI Codex": "https://img.shields.io/badge/OpenAI%20Codex-412991?style=flat-square&logo=openai&logoColor=white",
     "Gemini": "https://img.shields.io/badge/Gemini-8E75B2?style=flat-square&logo=googlegemini&logoColor=white",
     "Windsurf": "https://img.shields.io/badge/Windsurf-58C4DC?style=flat-square&logoColor=white",
     "Cody (Sourcegraph)": "https://img.shields.io/badge/Cody-FF5543?style=flat-square&logoColor=white",
-    "Grok": "https://img.shields.io/badge/Grok-000000?style=flat-square",
     "OpenCode": "https://img.shields.io/badge/OpenCode-000000?style=flat-square&logo=opencode&logoColor=white",
     "Antigravity": "https://img.shields.io/badge/Antigravity-4285F4?style=flat-square",
 }
@@ -67,7 +66,7 @@ AI_AGENT_NEEDLES = [
     ("anthropic.com", "Claude (Anthropic)"),
     ("claude", "Claude (Anthropic)"),
     ("copilot", "GitHub Copilot"),
-    ("cursor", "Cursor"),
+    ("cursor", "Grok Build"),
     ("devin-ai-integration", "Devin"),
     ("aider", "Aider"),
     ("openai", "OpenAI Codex"),
@@ -77,7 +76,7 @@ AI_AGENT_NEEDLES = [
     ("windsurf", "Windsurf"),
     ("sourcegraph", "Cody (Sourcegraph)"),
     ("cody", "Cody (Sourcegraph)"),
-    ("grok", "Grok"),
+    ("grok", "Grok Build"),
     ("opencode", "OpenCode"),
     ("antigravity", "Antigravity"),
 ]
@@ -85,7 +84,9 @@ AI_AGENT_NEEDLES = [
 # Nome exato do agente em Assisted-by (já normalizado) -> rótulo canônico.
 # Funde com a linha que o Co-authored-by já usa quando é a mesma ferramenta.
 AGENT_ALIASES = {
-    "grok": "Grok",
+    # Cursor virou Grok Build: os nomes antigos somam na mesma linha.
+    "grok": "Grok Build",
+    "grok build": "Grok Build",
     "codex": "OpenAI Codex",
     "openai codex": "OpenAI Codex",
     "github copilot": "GitHub Copilot",
@@ -100,7 +101,7 @@ AGENT_ALIASES = {
     "claude": "Claude (Anthropic)",
     "claude code": "Claude (Anthropic)",
     "claude (anthropic)": "Claude (Anthropic)",
-    "cursor": "Cursor",
+    "cursor": "Grok Build",
     "gemini": "Gemini",
     "devin": "Devin",
     "aider": "Aider",

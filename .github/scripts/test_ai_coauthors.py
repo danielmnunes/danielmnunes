@@ -10,7 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import ai_coauthors as ac
 
 HOOK_EXAMPLES = [
-    ("grok-4.5 and Grok", "grok-4.5", "Grok"),
+    ("grok-4.5 and Grok", "grok-4.5", "Grok Build"),
     ("gemini-3.8-flash and Antigravity CLI", "gemini-3.8-flash", "Antigravity"),
     ("gpt-6.1-sol and Codex", "gpt-6.1-sol", "OpenAI Codex"),
     ("claude-haiku-5.5 and GitHub Copilot CLI", "claude-haiku-5.5", "GitHub Copilot"),
@@ -67,7 +67,7 @@ class SplitTests(unittest.TestCase):
             ("Claude Code (claude-sonnet-4.6)", "claude-sonnet-4.6", "Claude (Anthropic)"),
             ("Claude (Anthropic)", None, "Claude (Anthropic)"),
             ("Claude (Anthropic) (claude-sonnet-4.6)", "claude-sonnet-4.6", "Claude (Anthropic)"),
-            ("Cursor (grok-4.7)", "grok-4.7", "Cursor"),
+            ("Cursor (grok-4.7)", "grok-4.7", "Grok Build"),
         ]
         for value, expected_model, expected_label in cases:
             with self.subTest(value=value):
@@ -78,10 +78,10 @@ class SplitTests(unittest.TestCase):
 
 
 class TrailerTests(unittest.TestCase):
-    def test_real_commit_is_one_grok_with_model(self):
+    def test_real_grok_commit_counts_as_grok_build(self):
         found = ac.agents_from_message(REAL_COMMIT)
-        self.assertEqual(set(found), {"Grok"})
-        self.assertEqual(found["Grok"]["models"], {"grok-4.7"})
+        self.assertEqual(set(found), {"Grok Build"})
+        self.assertEqual(found["Grok Build"]["models"], {"grok-4.7"})
 
     def test_model_name_does_not_become_its_own_agent(self):
         message = _commit("", "Assisted-by: gemini-3.8-flash and Antigravity CLI")
@@ -146,8 +146,8 @@ class TrailerTests(unittest.TestCase):
             "Assisted-by: grok-4.5 and Grok\nAssisted-by: grok-4.7 and Grok",
         )
         found = ac.agents_from_message(message)
-        self.assertEqual(set(found), {"Grok"})
-        self.assertEqual(found["Grok"]["models"], {"grok-4.5", "grok-4.7"})
+        self.assertEqual(set(found), {"Grok Build"})
+        self.assertEqual(found["Grok Build"]["models"], {"grok-4.5", "grok-4.7"})
 
     def test_two_agents_in_one_commit(self):
         message = _commit(
@@ -156,13 +156,23 @@ class TrailerTests(unittest.TestCase):
             "Assisted-by: deepseek-v4.1-flash and OpenCode",
         )
         found = ac.agents_from_message(message)
-        self.assertEqual(set(found), {"Grok", "OpenCode"})
+        self.assertEqual(set(found), {"Grok Build", "OpenCode"})
 
     def test_coauthor_without_email_style_still_matches_known_agents(self):
         message = "fix: coisa\n\nCo-authored-by: Cursor <cursoragent@cursor.com>\n"
         found = ac.agents_from_message(message)
-        self.assertEqual(set(found), {"Cursor"})
-        self.assertEqual(found["Cursor"]["models"], set())
+        self.assertEqual(set(found), {"Grok Build"})
+        self.assertEqual(found["Grok Build"]["models"], set())
+
+    def test_grok_and_cursor_in_one_commit_count_once(self):
+        message = _commit(
+            "",
+            "Co-authored-by: Cursor <cursoragent@cursor.com>\n"
+            "Assisted-by: Grok Build (grok-4.7)",
+        )
+        found = ac.agents_from_message(message)
+        self.assertEqual(set(found), {"Grok Build"})
+        self.assertEqual(found["Grok Build"]["models"], {"grok-4.7"})
 
     def test_unknown_human_coauthor_is_ignored(self):
         message = "fix: coisa\n\nCo-authored-by: Ada Lovelace <ada@example.com>\n"
@@ -228,18 +238,18 @@ class SectionTests(unittest.TestCase):
     def test_table_is_english_and_lists_models(self):
         counts = {
             "OpenAI Codex": [2, ac.BADGES["OpenAI Codex"]],
-            "Grok": [1, ac.BADGES["Grok"]],
-            "Cursor": [4, ac.BADGES["Cursor"]],
+            "OpenCode": [1, ac.BADGES["OpenCode"]],
+            "Grok Build": [4, ac.BADGES["Grok Build"]],
         }
         repos = {
             "OpenAI Codex": {"danielmnunes/pedidos-api"},
-            "Grok": {"danielmnunes/pedidos-api"},
-            "Cursor": {"danielmnunes/a", "danielmnunes/b"},
+            "OpenCode": {"danielmnunes/pedidos-api"},
+            "Grok Build": {"danielmnunes/a", "danielmnunes/b"},
         }
         models = {
             "OpenAI Codex": {"gpt-6.1-sol", "gpt-6-luna"},
-            "Grok": {"grok-4.7"},
-            "Cursor": set(),
+            "OpenCode": {"grok-4.7"},
+            "Grok Build": set(),
         }
         section = ac.build_section(counts, repos, models)
         self.assertIn("Co-authored-by:", section)
@@ -249,21 +259,21 @@ class SectionTests(unittest.TestCase):
         self.assertIn("`grok-4.7`", section)
         self.assertIn("| — |", section)
         self.assertIn("Agent (Model)", section)
-        # Cursor tem mais commits, fica primeiro; Codex (2) antes de Grok (1).
-        cursor_at = section.index("Cursor-000000")
+        # Grok Build tem mais commits, fica primeiro; Codex (2) antes de OpenCode (1).
+        grok_build_at = section.index("Grok%20Build-000000")
         codex_at = section.index("OpenAI%20Codex")
-        grok_at = section.index("badge/Grok-")
-        self.assertLess(cursor_at, codex_at)
-        self.assertLess(codex_at, grok_at)
+        opencode_at = section.index("badge/OpenCode-")
+        self.assertLess(grok_build_at, codex_at)
+        self.assertLess(codex_at, opencode_at)
 
     def test_hidden_agents_stay_out_of_the_table(self):
         counts = {
             "GitHub Copilot": [5, ac.BADGES["GitHub Copilot"]],
-            "Grok": [1, ac.BADGES["Grok"]],
+            "OpenCode": [1, ac.BADGES["OpenCode"]],
         }
         section = ac.build_section(counts, {}, {})
         self.assertNotIn("Copilot", section)
-        self.assertIn("badge/Grok-", section)
+        self.assertIn("badge/OpenCode-", section)
 
     def test_empty_state_mentions_both_trailers(self):
         section = ac.build_section({}, {}, {})

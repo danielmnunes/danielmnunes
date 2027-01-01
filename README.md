@@ -56,7 +56,7 @@
 ![MCP](https://img.shields.io/badge/MCP-000000?style=for-the-badge&logo=modelcontextprotocol&logoColor=white)
 ![Agent Skills](https://img.shields.io/badge/Agent%20Skills-000000?style=for-the-badge&logo=agentskills&logoColor=white)
 ![Claude](https://img.shields.io/badge/Claude-D97757?style=for-the-badge&logo=anthropic&logoColor=white)
-![Cursor](https://img.shields.io/badge/Cursor-000000?style=for-the-badge&logo=cursor&logoColor=white)
+![Grok Build](https://img.shields.io/badge/Grok%20Build-000000?style=for-the-badge&logo=cursor&logoColor=white)
 
 **Data & Cloud**
 
@@ -84,11 +84,10 @@ AI agents that collaborated on my commits (via `Co-authored-by:` and `Assisted-b
 | Agent | Commits | Repositories | Models |
 | --- | :---: | :---: | --- |
 | ![Claude (Anthropic)](https://img.shields.io/badge/Claude-D97757?style=flat-square&logo=anthropic&logoColor=white) | 43 | 8 | `claude-sonnet-5-6` |
-| ![Cursor](https://img.shields.io/badge/Cursor-000000?style=flat-square&logo=cursor&logoColor=white) | 28 | 8 | `grok-4.7` |
+| ![Grok Build](https://img.shields.io/badge/Grok%20Build-000000?style=flat-square&logo=cursor&logoColor=white) | 33 | 8 | `grok-4.7` |
 | ![OpenAI Codex](https://img.shields.io/badge/OpenAI%20Codex-412991?style=flat-square&logo=openai&logoColor=white) | 15 | 4 | `GPT-6`, `GPT-6 Luna` |
-| ![Antigravity](https://img.shields.io/badge/Antigravity-4285F4?style=flat-square) | 9 | 3 | `claude-opus-5-5`, `Gemini`, `gemini-helium` |
+| ![Antigravity](https://img.shields.io/badge/Antigravity-4285F4?style=flat-square) | 11 | 3 | `claude-opus-5-5`, `Gemini`, `gemini-helium` |
 | ![OpenCode](https://img.shields.io/badge/OpenCode-000000?style=flat-square&logo=opencode&logoColor=white) | 6 | 2 | `deepseek-v4.1-flash` |
-| ![Grok](https://img.shields.io/badge/Grok-000000?style=flat-square) | 5 | 1 | `grok-4.7` |
 
 <sub>Updated automatically by GitHub Actions. The <code>Assisted-by:</code> trailer uses the <code>Agent (Model)</code> format.</sub>
 <!-- AI-COAUTHORS:END -->
